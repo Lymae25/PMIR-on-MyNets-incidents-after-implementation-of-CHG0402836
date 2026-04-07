@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MyNets Incident Overview – Post Change Review</title>
+
+<style>
+body {
+  font-family: Calibri, Arial, sans-serif;
+  background: #f3f5f8;
+  padding: 40px;
+  color: #2c2c2c;
+}
+
+h1 {
+  text-align: center;
+  color: #003366;
+}
+
+.subtitle {
+  text-align: center;
+  color: #666;
+  margin-bottom: 45px;
+}
+
+.section {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 10px;
+  margin-bottom: 35px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.section h2 {
+  color: #003366;
+  margin-top: 0;
+}
+
+/* KPI boxes */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.kpi {
+  background: #e9f1fb;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+}
+
+.kpi strong {
+  font-size: 2em;
+  display: block;
+  color: #003366;
+}
+
+/* details (dropdowns) */
+details {
+  margin-top: 18px;
+  border-left: 4px solid #003366;
+  padding: 12px 16px;
+  background: #f9fbfd;
+  border-radius: 6px;
+}
+
+summary {
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1.05em;
+}
+
+.badge-p2 {
+  color: #c0392b;
+  font-weight: bold;
+}
+.badge-p3 {
+  color: #d68910;
+  font-weight: bold;
+}
+
+.footer {
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>MyNets Incidents – Executive Overview</h1>
+<div class="subtitle">
+  Incidents following change <strong>CHG0402836</strong><br>
+  Stabilisation period overview for management
+</div>
+
+<!-- PERIOD + COUNTS -->
+<div class="section">
+  <h2>Incident Period & Volume</h2>
+  <p>
+    This overview covers all incidents raised in the period immediately after
+    the implementation of <strong>CHG0402836</strong>.
+  </p>
+
+  <div class="kpis">
+    <div class="kpi">
+      <strong>25–27 Mar 2026</strong>
+      Incident period
+    </div>
+    <div class="kpi">
+      <strong>11</strong>
+      Total incidents
+    </div>
+    <div class="kpi">
+      <strong>8</strong>
+      P2 incidents
+    </div>
+    <div class="kpi">
+      <strong>3</strong>
+      P3 incidents
+    </div>
+  </div>
+</div>
+
+<!-- WHAT HAPPENED -->
+<div class="section">
+  <h2>What Happened</h2>
+  <p>
+    Following the migration and deployment related to <strong>CHG0402836</strong>
+    (OpenShift → Azure), multiple services within the MyNets ecosystem
+    experienced instability.
+  </p>
+  <p>
+    The incidents occurred across several areas — batch processing,
+    portal access, WSO2 integrations, reporting and customer configuration —
+    but all within the same stabilisation window.
+  </p>
+  <p>
+    These were not caused by a single failure, but by <strong>multiple
+    side‑effects of the same change</strong> impacting different components
+    at different times.
+  </p>
+</div>
+
+<!-- BUSINESS IMPACT -->
+<div class="section">
+  <h2>Business Impact</h2>
+  <ul>
+    <li>Merchants could temporarily not see batches or settlements</li>
+    <li>Missing daily reports increased customer support call volume</li>
+    <li>Portal users experienced login and action failures</li>
+    <li>Some customer actions (e.g. IBAN change, new account creation) were blocked</li>
+  </ul>
+  <p>
+    No permanent data loss occurred, but customer trust, availability and
+    operational workload were affected during the period.
+  </p>
+</div>
+
+<!-- WHAT WENT WELL / IMPROVE -->
+<div class="section">
+  <h2>What Went Well / What Can Be Improved</h2>
+
+  <details open>
+    <summary>What went well</summary>
+    <ul>
+      <li>Monitoring detected several issues quickly</li>
+      <li>Most incidents were resolved within hours</li>
+      <li>Services were restored without data loss</li>
+      <li>Cross‑team collaboration reduced extended downtime</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>What can be improved</summary>
+    <ul>
+      <li>Broader impact assessment before major migrations</li>
+      <li>Faster recovery and restart procedures</li>
+      <li>Earlier detection of batch & reporting failures</li>
+      <li>Clearer communication during longer‑running incidents</li>
+    </ul>
+  </details>
+</div>
+
+<!-- INCIDENT LIST -->
+<div class="section">
+  <h2>Incident Details</h2>
+  <p>Click an incident to see details.</p>
+
+  <details>
+    <summary>INC0897482 – Batches malfunction <span class="badge-p2">(P2)</span></summary>
+    Batch service failed after OpenShift → Azure migration.  
+    MTTR: 7h 54m
+  </details>
+
+  <details>
+    <summary>INC0897580 – Missing SFTP reports <span class="badge-p3">(P3)</span></summary>
+    Daily batch and transaction files missing for merchants.  
+    MTTR: 5h 29m
+  </details>
+
+  <details>
+    <summary>INC0897734 – Portal login unavailable <span class="badge-p2">(P2)</span></summary>
+    Users unable to log in to MS Portal.  
+    MTTR: 15h 26m (restart time identified as improvement area)
+  </details>
+
+  <details>
+    <summary>INC0898209 – IBAN change blocked <span class="badge-p2">(P2)</span></summary>
+    IBAN change could not be confirmed.  
+    Status: Pending change (~12 days). Actions and tests ongoing.
+  </details>
+
+</div>
+
+<div class="footer">
+  Data source: ServiceNow · Post‑Change Review · March 2026
+</div>
+
+</body>
+</html>
